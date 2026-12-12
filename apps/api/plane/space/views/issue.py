@@ -103,11 +103,23 @@ def _public_comment_content(data):
     return {key: data[key] for key in ("comment_html", "comment_json") if key in data}
 
 
+# Filters on per-user or intake data that a public board does not expose.
+PUBLIC_BOARD_IGNORED_FILTERS = ("mentions", "subscriber", "intake_status", "inbox_status")
+
+
+def _public_board_issue_filters(query_params):
+    """The generic issue filters, without the ones a public board must not offer."""
+    params = query_params.copy()
+    for key in PUBLIC_BOARD_IGNORED_FILTERS:
+        params.pop(key, None)
+    return issue_filters(params, "GET")
+
+
 class ProjectIssuesPublicEndpoint(BaseAPIView):
     permission_classes = [AllowAny]
 
     def get(self, request, anchor):
-        filters = issue_filters(request.query_params, "GET")
+        filters = _public_board_issue_filters(request.query_params)
         order_by_param = request.GET.get("order_by", "-created_at")
 
         deploy_board = DeployBoard.objects.filter(anchor=anchor, entity_name="project").first()
