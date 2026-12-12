@@ -29,7 +29,14 @@ def _project(workspace, user, name):
 
 
 def _cycle(project):
-    return Cycle.objects.create(name="C", project=project, workspace=project.workspace, start_date=START, end_date=END)
+    return Cycle.objects.create(
+        name="C",
+        project=project,
+        workspace=project.workspace,
+        owned_by=project.created_by,
+        start_date=START,
+        end_date=END,
+    )
 
 
 def _module(project):
