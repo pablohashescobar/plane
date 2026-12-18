@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standup board</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Standup board</h1>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search titles…" aria-label="Search issue titles" autocomplete="off">
+      <div class="toggles" role="group" aria-label="Filter by state">
+        <button type="button" data-state="open">Open</button>
+        <button type="button" data-state="closed">Closed</button>
+        <button type="button" data-state="all" aria-pressed="true">All</button>
+      </div>
+    </div>
+    <p id="count" aria-live="polite">Loading…</p>
+    <ul id="list"></ul>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
