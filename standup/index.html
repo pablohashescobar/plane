@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standup board</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Standup board</h1>
+      <p class="sub">Issues from pablohashescobar/plane · press <kbd>/</kbd> to search</p>
+    </header>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search titles…" aria-label="Search issue titles" autocomplete="off">
+      <div class="toggles" role="group" aria-label="Filter by state">
+        <button type="button" data-state="open" aria-pressed="false">open <span class="badge" data-count="open">0</span></button>
+        <button type="button" data-state="closed" aria-pressed="false">closed <span class="badge" data-count="closed">0</span></button>
+        <button type="button" data-state="all" aria-pressed="true">all <span class="badge" data-count="all">0</span></button>
+      </div>
+    </div>
+    <p id="count" aria-live="polite">Showing 0 of 0</p>
+    <ul id="list" class="issues"></ul>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
